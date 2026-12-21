@@ -109,11 +109,11 @@ window.PORTFOLIO = {
       ],
     },
     {
-      name: "Social Media POSM Go-Pro",
+      name: "Social Media POSM",
       type: "Social media visuals",
       cover: "images/mockup-social.webp",
       coverAlt: "Two phones showing the GoPro and Bose posts on a pink background",
-      tagline: "Social media visuals for tech products. Each one puts the product in front of its own oversized name, on a single dominant colour.",
+      tagline: "Social Media POSM for tech product (Go Pro Hero13 and BOSE headphone)",
       gallery: [
         [
           { src: "images/posm-gopro.webp", name: "Social Media POSM Go-Pro" },

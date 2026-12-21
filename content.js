@@ -126,7 +126,7 @@ window.PORTFOLIO = {
       type: "The Lovely Bones",
       cover: "images/mockup-film.webp",
       coverAlt: "The Lovely Bones poster in a pink cinema light box next to a bucket of popcorn",
-      tagline: "A poster for the film The Lovely Bones. The portrait dissolves into a tree and a sunset landscape.",
+      tagline: "A double exposure poster for the film The Lovely Bones.",
       gallery: [
         [
           { src: "images/lovely-bones-poster.webp", name: "The Lovely Bones poster" },

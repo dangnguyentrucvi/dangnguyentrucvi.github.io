@@ -31,8 +31,10 @@
     t.textContent = text;
     stretch.push(() => {
       ctx.font = FONTS[font];
-      const m = ctx.measureText(text), sx = (ratio * 100) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
-      t.setAttribute("transform", `translate(${m.actualBoundingBoxLeft * sx} 100) scale(${sx} ${100 / ctx.measureText("H").actualBoundingBoxAscent})`);
+      // Safari ignores "condensed" on a canvas, so the width comes from the drawn text; the canvas only gives the side gaps.
+      const m = ctx.measureText(text), k = t.getComputedTextLength() / m.width || 1;
+      const left = m.actualBoundingBoxLeft * k, sx = (ratio * 100) / (left + m.actualBoundingBoxRight * k);
+      t.setAttribute("transform", `translate(${left * sx} 100) scale(${sx} ${100 / ctx.measureText("H").actualBoundingBoxAscent})`);
     });
     return node;
   }

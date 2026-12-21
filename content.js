@@ -200,8 +200,8 @@ window.PORTFOLIO = {
     discord: "@xinloiviquadeptrai1",
     site: "",
     status: "Open for exciting opportunities",
-    qr: "mailto:kimnguyen1236@gmail.com", // nội dung mã QR, đổi thành link portfolio khi đã đăng lên mạng
-    qrText: "Scan to email me",
+    qr: "https://dangnguyentrucvi.github.io/", // nội dung mã QR: link portfolio
+    qrText: "Scan to open my portfolio",
     social: [], // { icon, url }. icon: linkedin, instagram, facebook, behance, youtube
   },
 };

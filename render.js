@@ -41,7 +41,7 @@
   const layout = () => stretch.forEach((f) => f());
 
   // ── Project details ──
-  const dialog = el("dialog", { "aria-label": "Project details" });
+  const dialog = el("dialog", { "aria-label": "Details" });
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
   // One picture in a row: widths follow each picture's proportions, so the row has one height
@@ -73,6 +73,16 @@
       some(p.facts) && el("dl.facts", {}, p.facts.map((f) => el("div", {}, el("dt", {}, f.label), el("dd", {}, f.value)))),
       (p.story || []).map(chapter), gallery(p.gallery),
       el("div.dialog-foot", {}, back, next)));
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function openCertificate(c) {
+    const close = button("button.round", () => dialog.close(), icon("close"));
+    close.setAttribute("aria-label", "Close");
+    dialog.replaceChildren(el("div.dialog-in", {}, el("div.dialog-close", {}, close),
+      el("h3", {}, c.name), el("p.type", {}, c.place),
+      el("a", { href: c.image, target: "_blank" }, el("img.wide.whole", { src: c.image, alt: `Certificate: ${c.name}` }))));
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -111,7 +121,9 @@
     el("ol", {}, P.process.map((s, i) => el("li", {}, el("span.num", {}, i + 1), icon(s.icon), el("b", {}, s.name), el("p", {}, s.text)))));
 
   const education = () => some(P.education) && el("section.education", { id: "education" }, el("h2", {}, rich(P.educationTitle)),
-    el("ul", {}, P.education.map((c) => el("li", {}, el("span.medal", {}, icon("award")), el("h3", {}, c.name), el("span", {}, c.place), el("p", {}, c.text),
+    el("ul", {}, P.education.map((c) => el("li", {}, el("span.medal", {}, icon("award")),
+      c.image && button("button.certificate", () => openCertificate(c), el("img", { src: c.image, alt: `Open the certificate: ${c.name}` })),
+      el("h3", {}, c.name), el("span", {}, c.place), el("p", {}, c.text),
       c.project != null && button("button.link", () => openProduct(c.project), c.projectLabel, icon("arrow"))))));
 
   function qrBox(url) {

@@ -185,8 +185,8 @@ window.PORTFOLIO = {
   // project: số thứ tự sản phẩm làm trong khoá học (0 là sản phẩm đầu tiên)
   educationTitle: "Education & *certificates*",
   education: [
-    { name: "Photoshop Basic Course", place: "Keyframe Multimedia", text: "Layers and masks, compositing, colour correction, type, and finishing a design for print and screen.", project: 0, projectLabel: "See my final project" },
-    { name: "Basic Sketching", place: "Keyframe Multimedia", text: "Line, shape, proportion and composition, to work out ideas on paper before moving to the computer." },
+    { name: "Photoshop Basic Course", place: "Keyframe Multimedia School, August 2026", image: "images/certificate-photoshop.webp", text: "Layers and masks, compositing, colour correction, type, and finishing a design for print and screen.", project: 0, projectLabel: "See my final project" },
+    { name: "Basic Sketching: Character & Storyboard", place: "Keyframe Multimedia School, October 2026", image: "images/certificate-sketch.webp", text: "Drawing characters and planning scenes as storyboards, to work out ideas on paper before moving to the computer." },
   ],
 
   quote: "Great design is not just what it looks like, but how it *works* and how it makes people *feel.*",
